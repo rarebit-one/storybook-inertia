@@ -42,11 +42,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
+          node-version: "24"
           package-manager-cache: false # release/publish path: no cache restore (zizmor cache-poisoning)
           registry-url: "https://registry.npmjs.org"
 
-      # Node 22 ships npm 10.x, but OIDC Trusted Publishing (token-free publish
+      # OIDC Trusted Publishing (token-free publish
       # via the GitHub id-token) requires npm >= 11.5.1. Without this the
       # publish PUT fails with a misleading E404 even though provenance signs.
       # Pin the major rather than tracking `@latest`: npm 12 requires
